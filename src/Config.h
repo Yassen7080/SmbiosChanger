@@ -13,15 +13,15 @@
 
 #define USE_NVRAM_PERSISTENCE   1
 #define NVRAM_VARIABLE_NAME     L"SmbiosSpoof"
-#define FORCE_NEW_UUID          0
+#define FORCE_NEW_UUID          1
 
 #define USE_DISK_PERSISTENCE    1
 #define UUID_FILE_PATH          L"\\EFI\\SmbiosSpoofer\\uuid.dat"
 
 #define SPOOF_SYSTEM_SERIAL     1
-#define SPOOF_BIOS_SERIAL       0
+#define SPOOF_BIOS_SERIAL       1
 #define SPOOF_BASEBOARD_SERIAL  1
-#define SPOOF_BASEBOARD_MODEL   0
+#define SPOOF_BASEBOARD_MODEL   1
 #define SPOOF_PROCESSOR_SERIAL  1
 
 #endif
