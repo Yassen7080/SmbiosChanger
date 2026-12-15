@@ -15,7 +15,7 @@ jobs:
       - name: Checkout SmbiosChanger
         uses: actions/checkout@v4
         with:
-          path: SmbiosChanger
+          path: SmbiosChanger-main
 
       - name: Install System Dependencies
         run: |
@@ -40,7 +40,7 @@ jobs:
         run: |
           cd edk2
           source ./edksetup.sh
-          cd ../SmbiosChanger
+          cd ../SmbiosChanger-main
           chmod +x ./scripts/build.sh
           ./scripts/build.sh X64 RELEASE GCC
 
