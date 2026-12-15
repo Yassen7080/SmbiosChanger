@@ -24,7 +24,9 @@ jobs:
 
       - name: Clone EDK2
         run: |
-          git clone --depth 1 https://github.com edk2
+          REPO_HOST="github.com"
+          REPO_PATH="tianocore/edk2.git"
+          git clone --depth 1 "https://${REPO_HOST}/${REPO_PATH}" edk2
           cd edk2
           git submodule update --init --depth 1
 
