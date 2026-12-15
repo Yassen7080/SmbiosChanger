@@ -38,7 +38,9 @@ jobs:
         env:
           WORKSPACE: ${{ github.workspace }}/edk2
         run: |
-          cd SmbiosChanger
+          cd edk2
+          source ./edksetup.sh
+          cd ../SmbiosChanger
           chmod +x ./scripts/build.sh
           ./scripts/build.sh X64 RELEASE GCC
 
