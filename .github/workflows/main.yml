@@ -5,38 +5,33 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch: # Allows manual trigger from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build-efi:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout your SmbiosChanger repository into a subfolder
       - name: Checkout SmbiosChanger
         uses: actions/checkout@v4
         with:
           path: SmbiosChanger
 
-      # 2. Install required build dependencies (GCC, NASM, UUID dev headers, Python)
       - name: Install System Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential uuid-dev iasl nasm python3 python-is-python3
 
-      # 3. Clone EDK2 and initialize its submodules
       - name: Clone EDK2
         run: |
           git clone --depth 1 https://github.com edk2
           cd edk2
           git submodule update --init --depth 1
 
-      # 4. Compile EDK2 BaseTools (required before building any EFI project)
       - name: Build EDK2 BaseTools
         run: |
           make -C edk2/BaseTools
 
-      # 5. Run the repository's build.sh script
       - name: Build EFI Binary
         env:
           WORKSPACE: ${{ github.workspace }}/edk2
@@ -45,7 +40,6 @@ jobs:
           chmod +x ./scripts/build.sh
           ./scripts/build.sh X64 RELEASE GCC
 
-      # 6. Upload the compiled .efi file so you can download it from GitHub
       - name: Upload Compiled EFI Artifact
         uses: actions/upload-artifact@v4
         with:
